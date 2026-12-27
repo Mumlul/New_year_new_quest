@@ -1,0 +1,102 @@
+{
+  "frameWidth": 256,
+  "frameHeight": 256,
+  "baselineY": 240,
+  "layout": "horizontal; left to right",
+  "portraitWidth": 512,
+  "portraitHeight": 512,
+  "characters": {
+    "santa": {
+      "poseSheet": "poses.png",
+      "poseOrder": [
+        "idle",
+        "despair",
+        "talk",
+        "map",
+        "point",
+        "magic",
+        "victory",
+        "give_gift"
+      ],
+      "poseDirectory": "poses",
+      "portraitDirectory": "portraits",
+      "portraits": [
+        "neutral",
+        "sad",
+        "worried",
+        "surprised",
+        "serious",
+        "happy",
+        "laughing"
+      ],
+      "portraitFacing": "left (three-quarter)",
+      "animations": {}
+    },
+    "villain": {
+      "poseSheet": "poses.png",
+      "poseOrder": [
+        "idle",
+        "laugh",
+        "hide_gift",
+        "point",
+        "recoil",
+        "defeat",
+        "return_gift"
+      ],
+      "poseDirectory": "poses",
+      "portraitDirectory": "portraits",
+      "portraits": [
+        "sly",
+        "angry",
+        "gloating",
+        "surprised",
+        "scared",
+        "disappointed",
+        "embarrassed"
+      ],
+      "portraitFacing": "left (three-quarter)",
+      "animations": {
+        "sneak": {
+          "file": "sneak.png",
+          "frames": 6,
+          "facing": "right"
+        },
+        "run": {
+          "file": "run.png",
+          "frames": 8,
+          "facing": "right"
+        }
+      }
+    },
+    "elf": {
+      "poseSheet": "poses.png",
+      "poseOrder": [
+        "idle",
+        "wave",
+        "talk",
+        "gift_list",
+        "point",
+        "panic",
+        "clap"
+      ],
+      "poseDirectory": "poses",
+      "portraitDirectory": "portraits",
+      "portraits": [
+        "calm",
+        "happy",
+        "surprised",
+        "panic",
+        "sad",
+        "laughing"
+      ],
+      "portraitFacing": "left (three-quarter)",
+      "animations": {
+        "run": {
+          "file": "run.png",
+          "frames": 6,
+          "facing": "right"
+        }
+      }
+    }
+  }
+}

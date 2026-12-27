@@ -1,0 +1,66 @@
+{
+  "frameWidth": 256,
+  "frameHeight": 256,
+  "layout": "horizontal; left to right",
+  "baselineY": 240,
+  "facing": "right",
+  "animations": {
+    "idle": {
+      "file": "idle.png",
+      "frames": 4
+    },
+    "walk": {
+      "file": "walk.png",
+      "frames": 6
+    },
+    "run": {
+      "file": "run.png",
+      "frames": 8
+    },
+    "portal": {
+      "file": "portal.png",
+      "frames": 4
+    },
+    "falling": {
+      "file": "falling.png",
+      "frames": 4
+    },
+    "landing": {
+      "file": "landing.png",
+      "frames": 4
+    },
+    "talk": {
+      "file": "talk.png",
+      "frames": 3
+    },
+    "victory": {
+      "file": "victory.png",
+      "frames": 4
+    },
+    "sleep": {
+      "file": "sleep.png",
+      "frames": 1
+    },
+    "sit": {
+      "file": "sit.png",
+      "frames": 1
+    },
+    "wake_up": {
+      "file": "wake_up.png",
+      "frames": 1
+    },
+    "interact": {
+      "file": "interact.png",
+      "frames": 1
+    },
+    "gift": {
+      "file": "gift.png",
+      "frames": 1
+    }
+  },
+  "portraits": {
+    "width": 512,
+    "height": 512,
+    "directory": "portraits"
+  }
+}
