@@ -19,3 +19,10 @@ window.startCourtVideo=()=>{welcome.hidden=false;if(!ready)tryPlay();};
 document.getElementById('welcomeMap').addEventListener('click',()=>window.storyReturnMap());
 const snow=document.querySelector('.snow');
 for(let i=0;i<32;i++){const f=document.createElement('span');f.className='flake';f.textContent='·';f.style.cssText='left:'+((i*37.27)%100)+'%;font-size:'+(9+i%9)+'px;animation-duration:'+(9+i%13)+'s;animation-delay:-'+i*1.13+'s';snow.append(f);}
+window.addEventListener('questreset',()=>{
+  ready=false;
+  video.pause();
+  video.currentTime=0;
+  document.querySelectorAll('[data-start]').forEach(b=>b.disabled=true);
+  document.querySelectorAll('[data-hint]').forEach(p=>p.textContent='Доступно после просмотра видео');
+});

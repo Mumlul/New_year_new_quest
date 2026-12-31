@@ -1,0 +1,192 @@
+@font-face{font-family:Winter;src:url(frost/pixel.ttf) format('truetype');font-display:swap}
+:root{--night:#0d1033;--frost:#b6edff;--sun:#ffdc81;--edge:#131331;--snow:url(frost/snow.png);--beam:url(frost/wood.png);--jewel:url(frost/gem.png)}
+html body,html body[class]{background:#090c24;color:#edfaff}
+body,body *:not(video){font-family:Winter,monospace!important;font-synthesis:none;letter-spacing:0!important}
+body button,body img,body div,body span,body i,body section,body main,body article,body aside,body dialog{image-rendering:pixelated}
+body button{touch-action:manipulation}
+body.at-title .app,body.at-title>.snow,body.at-title>.atmosphere{display:none}
+#winterMenu{position:relative;isolation:isolate;overflow:hidden;height:var(--screen-h);min-height:300px;background:#11153a;display:grid;place-items:center;--shift:0px}
+.range,.moon,.spruce,#blizzard{position:absolute;pointer-events:none}
+.range{inset:0 -16px;background:url(story/bg/mountain_path.webp) center center/cover no-repeat;transform:translateX(calc(var(--shift)*-.6));transition:transform .65s ease-out}
+.moon{width:min(9vw,14vh);aspect-ratio:1;right:13%;top:7%;background:url(frost/moon.png) center/contain no-repeat;filter:drop-shadow(0 0 18px #98e2ff88)}
+.spruce{width:min(37vw,65vh);aspect-ratio:114/136;background:url(frost/fir.png) center/contain no-repeat;bottom:2%;transition:transform .5s ease-out}
+.west{left:-3%;transform:translateX(var(--shift))}.east{right:-4%;transform:translateX(var(--shift)) scaleX(-1) scale(.88);transform-origin:bottom}
+#blizzard{inset:0;overflow:hidden}
+#blizzard i{position:absolute;top:-8px;width:var(--size);height:var(--size);background:#efffff;animation:flurries linear infinite}
+#blizzard i:nth-child(8n){box-shadow:0 3px #defaff,0 -3px #defaff,3px 0 #defaff,-3px 0 #defaff}
+@keyframes flurries{50%{transform:translate(-3vw,53vh)}100%{transform:translate(-5vw,110vh)}}
+.menu-center{position:relative;align-self:start;margin-top:clamp(16px,11vh,135px);display:flex;flex-direction:column;align-items:center;text-align:center;animation:unveil .55s steps(9)}
+.menu-center h1{width:min(66vw,96vh,900px);margin:0;line-height:1;filter:drop-shadow(0 5px #0e133881)}
+.menu-center h1 img{display:block;width:100%}
+.year-rune{display:flex;align-items:center;gap:12px;color:var(--sun);font-size:clamp(22px,4.4vh,46px);text-shadow:2px 2px 0 #241030,-2px -2px #241030,0 3px #241030}
+.year-rune:before,.year-rune:after{content:'';width:clamp(52px,8vw,130px);height:3px;background:#ffdc85;box-shadow:0 2px #4a2d49}
+.menu-center nav{margin-top:clamp(16px,6vh,72px);display:grid;gap:clamp(12px,2.4vh,22px);width:min(75vw,39vh,370px)}
+#beginQuest,#howPlay,#winterHelp button,body .app button:is(.story-action,.primary,.detect-action,.escape-button,.football-primary,.court-option.main):enabled{
+ position:relative;border-style:solid;border-color:transparent;border-width:9px 23px;border-image:url(frost/button.png) 8 15 fill / 12px 25px / 0 stretch;background:none;color:#f5fdff;text-shadow:2px 2px #13214b;box-shadow:none;border-radius:0;font-size:18px;line-height:1.12;padding:5px 7px;min-height:48px;overflow:visible}
+#beginQuest,#howPlay{font-size:clamp(20px,3.8vh,32px);width:100%;min-height:clamp(50px,8.5vh,80px);filter:drop-shadow(0 4px #0c0b29)}
+#beginQuest{color:#ffeb9c}
+#howPlay{font-size:clamp(18px,3.3vh,28px)}
+#beginQuest:before,.story-pin.available:before,body .story-action:before{content:'';position:absolute;pointer-events:none;left:2%;top:-12px;background:#fff9b4;width:4px;height:4px;box-shadow:0 4px #f7bf5e,0 -4px #f7bf5e,4px 0 #f7bf5e,-4px 0 #f7bf5e,26px -9px #fff3ae,47px 2px white,-25px 12px #fff3ae;animation:glint 1.8s steps(5) infinite}
+#beginQuest:after{content:'';position:absolute;inset:-15px -15px auto;height:12px;background:var(--snow) center top/146px 12px repeat-x;pointer-events:none}
+@keyframes glint{0%,100%{opacity:.4;translate:0 4px}50%{opacity:1;translate:6px -4px}}
+#winterHelp{width:min(470px,90vw);max-height:88svh;background:#15254b;color:#f3fbff;border:14px solid transparent;border-image:var(--beam) 8 stretch;padding:18px;font-size:18px;line-height:1.34}
+#winterHelp h2{color:var(--sun);margin:0}#winterHelp::backdrop{background:#050825c4}#winterHelp form{text-align:center}
+body button:enabled:active{translate:0 3px;filter:brightness(.85)!important}
+@media(hover:hover){#winterMenu button:hover,body .app button:enabled:hover{filter:brightness(1.24)}}
+@media(orientation:portrait){
+ .menu-center{margin-top:18svh}.menu-center h1{width:96vw}.menu-center nav{width:min(64vw,360px);margin-top:8svh}
+ .moon{width:15vw;top:5%;right:10%}.spruce{width:54vw;bottom:6%}.west{left:-8%}.east{right:-9%}
+}
+@media(orientation:landscape) and (max-height:570px){
+ .menu-center{margin-top:5vh}.menu-center h1{width:min(90vh,57vw)}.menu-center nav{width:max(190px,42vh);margin-top:3vh;gap:9px}
+ #beginQuest,#howPlay{min-height:40px;padding:2px;font-size:18px}.year-rune{font-size:20px}.spruce{width:30vw}
+}
+body[class] .atmosphere,body .atmosphere{background:#0b0f2c url(story/bg/mountain_path.webp) center/cover;opacity:.26}
+body .app :is(header,footer,.story-top,.court-top,.escape-header){border:0}
+body .app :is(h1,h2,h3,h4){line-height:1.1;letter-spacing:0;text-wrap:balance}
+body .app :is(.story-speaker,.story-chapter,.court-kicker,.football-kicker,.escape-kicker,.detect-eyebrow,.eyebrow){color:var(--sun);font-size:14px;text-shadow:1px 2px #120f34}
+body .app :is(.court-title,.football-top,.detect-top,.escape-header) h2{font-size:clamp(22px,2.5vw,34px);color:var(--frost);text-shadow:2px 2px #274773,3px 3px var(--night)}
+body .app :is(.story-frame,.court-scene,.escape-viewport,.escape-closeup,.football-screen,.detect-board,.video-frame,.escape-video-wrap video,.detect-dialog,.escape-open-view,.football-finish){border:10px solid transparent;border-image:var(--beam) 8 stretch;border-radius:0;box-shadow:0 4px #080818}
+body .app :is(.court-controls,.detect-score-card,.detect-result,.detect-pending,.escape-question-panel,.football-question,.football-host,.story-loading,.football-screen,.football-finish,.video-frame){background-color:#142446;background-image:none;border-radius:0;box-shadow:inset 0 0 0 2px #385786,0 4px #080a23}
+body .app :is(.court-controls,.detect-score-card,.detect-result,.detect-pending,.escape-question-panel,.football-question,.football-host,.story-loading){position:relative;border:3px solid #78b9e8;outline:2px solid #0b1130}
+body .app :is(.court-controls,.detect-score-card,.escape-question-panel,.football-question,.story-loading):before,#storyDialogue:before{
+ content:'';position:absolute;pointer-events:none;left:-4px;right:-4px;height:19px;top:-11px;background:var(--snow) top left/154px 19px repeat-x;z-index:3}
+body .app :is(.story-quiet,.court-exit,.detect-outline,.escape-flat,.football-flat,.secondary,.sound-button,.court-option:not(.main):enabled,.football-option:enabled,.detect-choice:enabled){background:#233e70;color:#f2fbff;border:2px solid #87c6ed;border-radius:0;box-shadow:inset 2px 2px #466598,inset -2px -3px #142246,0 2px #080924;font-size:16px;text-shadow:1px 2px #10162f}
+body .app :is(.court-file,.evidence-item,.football-reveal,.court-feedback,.court-end,.football-screen-top,.football-screen-caption,.football-live,.court-option,.detect-choice,.detect-card,.escape-feedback,.football-option,.option-number,.football-option span,.escape-question-panel input,.escape-button,.primary,.football-host-text,.court-location,.court-stamp,.escape-hotspot b,.detect-reveal,.detect-profile,.detect-photo,.football-mystery span){border-radius:0}
+body .app :is(.story-progress i,.court-dot,.detect-score-dots>span,.football-dots span,.escape-lock-lights i){display:block;width:15px;height:20px;background:var(--jewel) center/contain no-repeat;transform:none;border:0;box-shadow:none;filter:grayscale(1) brightness(.53)}
+body .app :is(.story-progress,.court-dots,.detect-score-dots,.football-dots,.escape-lock-lights) :is(.done,.green,.good,.ready,.current){filter:none;animation:shine 3s steps(6) infinite}
+body .app :is(.court-dots,.football-dots) .current{filter:sepia(1) saturate(4);animation:none}
+body .app .detect-score-dots .bad{filter:sepia(1) saturate(6) hue-rotate(302deg)}
+@keyframes shine{0%,100%{filter:brightness(1)}50%{filter:brightness(1.45) drop-shadow(0 0 4px #77deff)}}
+body .app :is(.evidence-icon,.detect-card-symbol:empty,.story-map-number,.story-star,.mark,.star){display:inline-block;width:28px;height:28px;flex:none;background-size:contain;background-position:center;background-repeat:no-repeat;border:none}
+body .app :is(.mark,.story-star,.star){background-image:var(--jewel)}
+body .app .detect-card-symbol:empty{background-color:transparent;box-shadow:none}
+body .app .face-icon{width:1.2em;height:1.1em;position:static;vertical-align:middle;display:inline-block;object-fit:contain;filter:none}
+.full-icon,.arrow-l,.arrow-r{display:inline-block;width:16px;height:16px;vertical-align:middle;background:currentColor;clip-path:polygon(0 0,40% 0,40% 18%,18% 18%,18% 40%,0 40%,0 60%,18% 60%,18% 82%,40% 82%,40% 100%,0 100%,100% 100%,60% 100%,60% 82%,82% 82%,82% 60%,100% 60%,100% 40%,82% 40%,82% 18%,60% 18%,60% 0,100% 0,100% 100%,0 100%)}
+.arrow-r,.arrow-l{clip-path:polygon(15% 0,35% 0,35% 20%,55% 20%,55% 40%,75% 40%,75% 60%,55% 60%,55% 80%,35% 80%,35% 100%,15% 100%)}.arrow-l{transform:scaleX(-1)}
+body .app .story-map-card{border:10px solid transparent;border-image:var(--beam) 8 stretch;background:#261b34;box-shadow:none;border-radius:0;padding:7px;gap:8px}
+body .app .story-map-card.available{background:#213d65;color:#ffe599}
+body .app .story-map-card.complete{background:#16334b;color:#98f0ff}
+body .app .story-map-card small{font-size:14px}
+body .app .story-map-card.locked{opacity:.85;filter:grayscale(.75)}
+body .app .story-map-number{width:35px;height:35px}
+body .app .story-pin span{background-color:#152549;background-size:76% auto;background-position:center;background-repeat:no-repeat;filter:none;border-radius:0;border:3px solid #fff3c1;box-shadow:0 0 0 3px #151634;animation:none}
+body .app .story-pin.available span{color:#ffe49e;animation:shine 3s steps(6) infinite}
+body .app .story-pin small{border-radius:0}
+body .app .story-frame.scene-world_map{border:none}
+#storyGame:not([data-screen=map]) #toMenu{display:none}
+#storyGame .story-brand{display:none}
+#storyGame .story-chapter{margin-right:auto}
+#storyGame .story-top{gap:14px;padding:3px 0}
+#storyGame[data-screen=map] .story-chapter{font-size:21px}
+#storyGame .story-map-head h2{display:none}
+#storyGame .story-map-head p{font-size:16px}
+#storyGame[data-screen=dialogue]{display:grid;grid-template-columns:1fr;grid-template-rows:auto;max-width:min(100%,calc((var(--screen-h) - 25px)*1.77778));margin:auto;position:relative;gap:0;isolation:isolate}
+#storyGame[data-screen=dialogue] .story-top{position:absolute;top:3%;left:3%;right:3%;z-index:3;pointer-events:none}
+#storyGame[data-screen=dialogue] .story-chapter{font-size:clamp(12px,1.3vw,17px);background:#101636df;padding:5px 10px;box-shadow:0 2px #4966a3}
+#storyGame[data-screen=dialogue] .story-progress{background:#101636de;padding:4px 9px}
+#storyGame[data-screen=dialogue] .story-frame{grid-area:1/1;width:100%;max-width:none;border:0;animation:unveil .42s steps(8)}
+#storyGame[data-screen=dialogue] .story-actors{translate:0 -17%}
+#storyGame[data-screen=dialogue] .story-sprite.sleeping{translate:none}
+#storyGame[data-screen=dialogue] .story-frame:has(.sleeping) .story-actors{translate:none}
+#storyGame[data-screen=dialogue] .story-frame:has(.sleeping) .sleeping{translate:none}
+#storyDialogue{z-index:5;position:relative;grid-area:1/1;align-self:end;justify-self:center;display:flex;flex-direction:row;align-items:flex-end;gap:14px;width:88%;min-height:clamp(100px,14vh,165px);max-height:none;overflow:visible;margin:0 0 3%;padding:18px 18px 15px;background:#142852f5;border:3px solid #d5faff;outline:3px solid #100f2d;box-shadow:inset 0 0 0 3px #4778ac,0 6px #0d112d;border-radius:0;animation:dialog-in .22s steps(5)}
+#storyDialogue .story-copy{flex:1;align-self:flex-start;min-width:0}
+#storyDialogue .story-portrait{position:absolute;bottom:calc(100% + 4px);left:-2%;width:26%;height:auto;max-height:none;aspect-ratio:1;object-fit:contain;object-position:bottom;filter:drop-shadow(3px 0 #101437);background:none;border:none;pointer-events:none}
+#storyDialogue .story-speaker{position:absolute;left:0;bottom:calc(100% + 6px);max-width:100%;margin:0;background:#f4dfad;color:#231937;text-shadow:none;font-size:clamp(15px,1.8vw,22px);padding:3px 14px;box-shadow:0 0 0 3px #15132d,inset 0 -3px #c08754;z-index:4}
+#storyDialogue .story-speaker:before{content:'';display:inline-block;width:15px;height:19px;background:var(--jewel) center/contain no-repeat;vertical-align:middle;margin-right:8px}
+#storyDialogue .story-copy p{font-size:clamp(17px,1.7vw,23px);line-height:1.32;color:#f1fbff;text-shadow:2px 2px #0a1535;cursor:pointer}
+#storyDialogue h1{font-size:clamp(18px,2vw,26px);color:var(--sun);margin:0 0 5px}
+#storyDialogue .story-action{width:auto;max-width:33%;flex:none;min-height:44px;font-size:16px}
+#storyDialogue:has(#resetCancel:not([hidden])){flex-wrap:wrap}
+#storyDialogue:has(#resetCancel:not([hidden])) .story-copy{flex-basis:100%}
+#storyDialogue:not(:has(#resetCancel:not([hidden]))) .story-speaker{white-space:nowrap}
+#storyDialogue #resetCancel{margin-left:auto}
+@keyframes unveil{from{opacity:0}to{opacity:1}}
+@keyframes dialog-in{from{opacity:0;translate:0 8px}to{opacity:1;translate:0}}
+body .app .court-dialogue{background:#142852f5;border:3px solid #caf3ff;box-shadow:0 0 0 2px var(--night),inset 0 0 0 2px #4670a1;border-radius:0}
+body .app .court-speaker{background:#f9da97;color:#1b1935;border:2px solid #17152e;border-radius:0}
+body .app .court-dialogue p,body .app .football-host-text p{cursor:pointer;color:#f5fcff}
+body .app .story-weather i,body .app .flake{border-radius:0;box-shadow:none}
+body .app .pan .story-background{animation-duration:3s}
+body .app .fall .story-background{animation-duration:2.2s}
+body .app .story-frame:not(.scene-world_map) .story-background{image-rendering:pixelated}
+@media(orientation:portrait){
+ #storyGame[data-screen=dialogue]{max-width:100%;width:100%;grid-template-rows:1fr;min-height:min(89svh,117vw)}
+ #storyGame[data-screen=dialogue] .story-frame{aspect-ratio:auto;height:100%;position:absolute;inset:0}
+ #storyGame[data-screen=dialogue] .story-background{background-position:center;background-size:cover}
+ #storyGame[data-screen=dialogue] :is(.scene-bedroom,.scene-bedroom_portal) .story-background{background-position:8% center}
+ #storyGame[data-screen=dialogue] .story-actors{translate:0 -24%}
+ #storyGame[data-screen=dialogue] .story-sprite{width:34%;max-width:36%}
+ #storyGame[data-screen=dialogue] .story-sprite.sleeping{left:16%;bottom:30%}
+ #storyGame[data-screen=dialogue] .scene-bedroom_portal .story-sprite.sleeping{bottom:32%}
+ #storyGame[data-screen=dialogue] .story-portrait{width:min(37vw,245px);left:-5%}
+ #storyDialogue{width:92%;display:flex;flex-wrap:wrap;gap:9px;padding:14px;margin:0 0 5%;align-self:end}
+ #storyDialogue .story-copy{flex:1 0 100%}
+ #storyDialogue .story-action{margin-left:auto;max-width:100%;font-size:16px}
+ #storyDialogue .story-copy p{font-size:clamp(16px,3vw,22px)}
+ #storyDialogue .story-speaker{font-size:16px}
+ #storyGame[data-screen=dialogue] .story-frame{min-height:100%}
+ #storyGame[data-screen=dialogue] .story-top{align-items:flex-start}
+ #storyGame[data-screen=dialogue] .story-progress{gap:2px}
+ #storyGame[data-screen=dialogue] .story-chapter{max-width:65%}
+ #storyGame[data-screen=dialogue] .story-frame.scene-santa_base .story-actors{translate:0 -36%}
+ #storyGame[data-screen=dialogue]{min-height:clamp(515px,89svh,1050px)}
+ #storyGame[data-screen=dialogue] .story-frame:has(.sleeping) .sleeping{bottom:29%;width:40%}
+ #storyGame .story-map-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #storyGame .story-map-card{flex-direction:column;align-items:center;text-align:center}
+ #storyGame .story-map-card small{display:none}
+}
+@media(max-width:680px){
+ body .app :is(.court-title,.football-top,.detect-top,.escape-header) h2{font-size:19px}
+ body .app :is(.court-kicker,.football-kicker,.escape-kicker,.detect-eyebrow,.story-chapter){font-size:11px}
+ body .app :is(.court-dot,.story-progress i){width:11px;height:15px}
+ body .app :is(.court-exit,.escape-flat,.football-flat,.detect-outline){font-size:14px;padding:6px 9px}
+ #storyGame[data-screen=map] .story-chapter{font-size:15px}
+ #storyGame .story-top{gap:6px}
+ #storyGame .story-pin small{font-size:11px}
+ #storyGame .story-map-card{padding:3px;gap:4px}
+ #storyGame .story-map-card b{font-size:14px}
+}
+@media(orientation:landscape) and (max-height:570px){
+ #storyGame[data-screen=dialogue]{max-width:min(100%,calc((var(--screen-h) - 12px)*1.77778))}
+ #storyDialogue{width:94%;min-height:76px;margin-bottom:2%;padding:10px 9px;gap:7px}
+ #storyDialogue .story-copy p{font-size:clamp(14px,2vw,16px);line-height:1.15}
+ #storyDialogue .story-speaker{font-size:14px;padding:2px 6px}
+ #storyDialogue .story-action{font-size:14px;max-width:32%;min-height:38px;padding:1px 2px;border-width:7px 15px;border-image-width:9px 17px}
+ #storyDialogue .story-portrait{width:23%}
+ #storyDialogue h1{font-size:17px}
+ #storyGame .story-map-card{padding:1px 5px;border-width:6px}
+ #storyGame .story-map-number{width:25px;height:25px}
+ body .app :is(.story-progress i,.court-dot,.football-dots span,.escape-lock-lights i){width:11px;height:14px}
+ body .app :is(.court-option:not(.main):enabled,.football-option:enabled,.detect-choice:enabled){font-size:14px}
+ body .app :is(.court-scene,.football-screen,.escape-viewport,.escape-closeup){border-width:5px}
+}
+@media(prefers-reduced-motion:reduce){#blizzard{display:none}}
+@keyframes story-sheet{from{background-position:0 0}to{background-position:var(--last) 0}}
+body .story-sprite:is(.walking-hero,.falling-hero,.approach-hero,.portal-hero){animation-timing-function:steps(var(--frames),end),ease-in-out}
+body .app .escape-hotspot>span{border-radius:0}
+body .app .escape-hotspot.door:not(.ready):not(.solved)>span{font-size:0;background:#201b36 url(frost/lock.png) center/85% no-repeat}
+body .app .escape-hotspot.solved>span{font-size:0;background:#133647 url(frost/tick.png) center/80% no-repeat}
+body .app .football-flare{pointer-events:none}
+body .app .story-frame.scene-world_map .story-pin.available:before{left:40%}
+body .app .story-map-card:enabled:active{translate:0 2px}
+body .app .story-weather.snow i{border-radius:0}
+body .app .story-map-card:disabled{cursor:default}
+body .app .story-map-card .story-map-number{image-rendering:pixelated}
+body .app .story-top .story-quiet{padding:5px 13px}
+body .app .story-map-head .story-quiet{min-height:44px}
+body .app .escape-question-panel .escape-readable-rebus .face-icon{width:1.2em;height:1.2em}
+@media(orientation:portrait){
+ #storyGame[data-screen=dialogue] .scene-bedroom_portal .story-background{background-position:15% center}
+ #storyGame[data-screen=dialogue] .scene-bedroom .story-background{background-position:6% center}
+ #storyGame[data-screen=dialogue] .story-frame.scene-santa_base .story-actors{translate:0 -33%}
+ #storyGame[data-screen=dialogue] .story-frame.scene-santa_base .story-sprite{width:38%;max-width:38%}
+ #storyGame[data-screen=dialogue] .scene-santa_base .story-sprite.elf{width:29%}
+ #storyGame[data-screen=dialogue] .story-weather.fire{display:none}
+}
+@media(max-height:400px) and (orientation:landscape){
+ #storyGame[data-screen=dialogue] .story-sprite{width:20%;margin-bottom:3%}
+ #storyGame[data-screen=dialogue] .story-portrait{width:21%}
+ #storyGame[data-screen=dialogue] .story-frame:has(.sleeping) .sleeping{margin:0}
+}

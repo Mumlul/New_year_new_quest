@@ -1,0 +1,1 @@
+Winter Quest is a modified version of Pixelify Sans. Uppercase Cyrillic O and Pe mapped to existing O and Pi glyphs. Licensed under OFL 1.1, see OFL.txt.

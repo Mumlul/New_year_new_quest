@@ -4,3 +4,13 @@
 @media(prefers-reduced-motion:reduce){.escape-hotspot>span{animation:none}.escape-button{transition:none}}
 .escape-readable-rebus{padding:10px;border:1px dashed #8a7464;background:#14191e;color:#ffe9be;font:800 clamp(16px,2vw,21px)/1.3 ui-monospace,monospace;text-align:center;letter-spacing:-.03em}.escape-readable-rebus span{display:block}.escape-readable-rebus small{font-size:12px;color:#c9b99b}.escape-readable-rebus:empty{display:none}
 @media(orientation:landscape) and (max-height:560px){.escape-readable-rebus{padding:5px;font-size:15px;line-height:1.15}}
+
+/* Explicit emoji fallback overrides the pixel typeface for rebuses only. */
+#escapeGame .emoji-clue{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif!important;font-weight:400;line-height:1.35;white-space:nowrap;letter-spacing:normal!important;text-shadow:none}
+#escapeCloseup{container-type:inline-size}
+#escapeRebus{padding:0;font-size:clamp(10px,3.8cqw,38px)}
+#escapeRebus[data-type=desk],#escapeRebus[data-type=box]{font-size:clamp(9px,3.65cqw,34px)}
+#escapeRebus[data-type=door]{width:38%;left:31%;height:24%;top:35%;font-size:clamp(11px,4.2cqw,36px)}
+#escapeReadableRebus .emoji-clue{font-size:clamp(20px,4vw,30px)}
+#escapeReadableRebus{container-type:inline-size}
+@supports(font-size:1cqw){#escapeReadableRebus .emoji-clue{font-size:min(13cqw,34px)}}

@@ -3,26 +3,49 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101414">
+<meta name="theme-color" content="#0b1224">
 <meta name="description" content="Твоё новогоднее приключение начинается здесь.">
 <title>Новогодняя операция</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="court.css">
 <link rel="stylesheet" href="detective.css">
-<link rel="stylesheet" href="escape.css">
-<link rel="stylesheet" href="football.css">
+<link rel="stylesheet" href="escape.css?v=dec31">
+<link rel="stylesheet" href="football.css?v=host1">
 <link rel="stylesheet" href="story.css">
+<link rel="stylesheet" href="quest.css">
+<script defer src="viewport.js"></script>
+<link rel="preload" href="frost/pixel.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="winter.css">
+<link rel="stylesheet" href="files.css">
 </head>
-<body class="in-story">
+<body class="in-story at-title">
+<div id="winterMenu" aria-label="Главное меню">
+  <div class="range"></div><div class="moon"></div>
+  <div class="spruce west"></div><div class="spruce east"></div>
+  <div id="blizzard" aria-hidden="true"></div>
+  <div class="menu-center">
+    <h1><img src="frost/logo.png" alt="Новогодняя операция"></h1>
+    <div class="year-rune">2027</div>
+    <nav aria-label="Игра">
+      <button id="beginQuest" type="button">Начать игру</button>
+      <button id="howPlay" type="button">Как играть</button>
+    </nav>
+  </div>
+  <dialog id="winterHelp" aria-labelledby="helpTitle"><h2 id="helpTitle">Как играть</h2>
+  <p>Нажми на реплику, чтобы увидеть её целиком. Кнопка в углу диалога продолжит историю.</p>
+  <p>Выбирай открытые места на карте. После каждого испытания вернись к карте за следующим кристаллом. Соберёшь четыре — загляни в штаб Деда Мороза.</p>
+  <p>Карта сохраняется в этом браузере. Начать заново можно с карты.</p>
+  <form method="dialog"><button autofocus>Понятно</button></form></dialog>
+</div>
 <div class="atmosphere" aria-hidden="true"></div>
 <div class="snow" aria-hidden="true"></div>
 <div class="app">
 <header>
-  <div class="brand"><span class="mark">✳</span><span>НОВОГОДНЯЯ<br>ОПЕРАЦИЯ</span></div>
+  <div class="brand"><span class="mark"></span><span>НОВОГОДНЯЯ<br>ОПЕРАЦИЯ</span></div>
   <div class="year">31 / 12 <span>2026</span></div>
 </header>
 <main id="storyGame" class="story-game" aria-label="Новогоднее приключение">
-  <div class="story-top"><div class="story-brand"><span class="story-star">✳</span><div><span>НОВОГОДНЯЯ ОПЕРАЦИЯ</span><b>2027</b></div></div><div class="story-chapter" id="storyChapter">ПРОЛОГ</div><div class="story-progress" id="storyProgress" aria-label="Прогресс"></div></div>
+  <div class="story-top"><div class="story-brand"><span class="story-star"></span><div><span>НОВОГОДНЯЯ ОПЕРАЦИЯ</span><b>2027</b></div></div><div class="story-chapter" id="storyChapter">ПРОЛОГ</div><button id="toMenu" type="button" class="story-quiet">Меню</button><div class="story-progress" id="storyProgress" aria-label="Прогресс"></div></div>
   <div class="story-frame" id="storyFrame">
     <div class="story-background" id="storyBackground"></div>
     <div class="story-weather" id="storyWeather" aria-hidden="true"></div>
@@ -34,24 +57,25 @@
   <section class="story-dialogue" id="storyDialogue">
     <img id="storyPortrait" class="story-portrait" alt="" hidden>
     <div class="story-copy"><span id="storySpeaker" class="story-speaker"></span><h1 id="storyHeading"></h1><p id="storyText" aria-live="polite"></p></div>
-    <button id="storyNext" class="story-action" type="button">Начать приключение <span>→</span></button>
+    <button id="resetCancel" class="story-quiet" type="button" hidden>Отмена</button>
+    <button id="storyNext" class="story-action" type="button">Начать приключение</button>
   </section>
   <section class="story-map-panel" id="storyMapPanel" hidden><div class="story-map-head"><div><h2>Карта путешествия</h2><p id="storyMapText"></p></div><button id="storyReset" class="story-quiet" type="button">Начать заново</button></div><div class="story-map-list" id="storyMapList"></div></section>
-  <div class="story-loading" id="storyLoading" hidden><div><span id="storyTravelLabel">В пути…</span><div class="story-travel-bar"><i id="storyTravelBar"></i></div></div><button id="storySkip" class="story-quiet" type="button">Пропустить →</button></div>
+  <div class="story-loading" id="storyLoading" hidden><div><span id="storyTravelLabel">В пути…</span><div class="story-travel-bar"><i id="storyTravelBar"></i></div></div><button id="storySkip" class="story-quiet" type="button">Пропустить</button></div>
 </main>
 <main id="welcome" class="welcome" hidden>
   <section class="brief">
     <div class="eyebrow"><span class="signal"></span> ВХОДЯЩЕЕ СООБЩЕНИЕ</div>
-    <h1>Праздник<br>под <em>угрозой.</em></h1>
+    <h1>Праздник <br>под <em>угрозой.</em></h1>
     <p>Привет! В этот Новый год у тебя особая миссия. Посмотри сообщение перед судебным заседанием.</p>
-    <button class="secondary" id="welcomeMap" type="button">← К карте</button>
+    <button class="secondary" id="welcomeMap" type="button">К карте</button>
     <div class="action-area desktop-action" id="desktopActions"></div>
   </section>
   <section class="video-section" aria-label="Видеосообщение">
     <div class="video-heading"><span><span class="signal"></span> ВИДЕОПОСЛАНИЕ</span><span>01</span></div>
     <div class="video-frame">
       <video id="intro" src="intro.mp4" poster="poster.jpg" playsinline preload="metadata" muted controls aria-label="Вступительный видеоролик"></video>
-      <button class="video-overlay" id="videoOverlay" hidden type="button" aria-label="Воспроизвести видеоролик"><span class="play-symbol">▶</span><span>Смотреть сообщение</span></button>
+      <button class="video-overlay" id="videoOverlay" hidden type="button" aria-label="Воспроизвести видеоролик"><span class="play-symbol"><i class="arrow-r"></i></span><span>Смотреть сообщение</span></button>
     </div>
     <div class="video-bottom"><span id="videoStatus" role="status">Загрузка сообщения…</span><button class="sound-button" id="sound" type="button">Включить звук</button></div>
     <div class="action-area mobile-action" id="mobileActions"></div>
@@ -59,11 +83,11 @@
 </main>
 <main id="mission" class="court-game" hidden aria-label="Судебное разбирательство">
   <div class="court-top">
-    <div class="court-title"><span class="court-kicker">ДЕЛО № 2027</span><h2>Новогодний суд</h2></div>
+    <div class="court-title"><span class="court-kicker">ИСПЫТАНИЕ 01</span><h2>Новогодний суд</h2></div>
     <div class="court-progress"><span id="courtCase">Открытие заседания</span><div class="court-dots" id="courtDots" aria-label="Прогресс"></div></div>
-    <div class="court-top-actions"><button class="court-exit" id="courtFullscreen" type="button" aria-label="Полноэкранный режим">⛶ <span>На весь экран</span></button><button class="court-exit" id="back" type="button" aria-label="Вернуться к карте">Выйти</button></div>
+    <div class="court-top-actions"><button class="court-exit" id="courtFullscreen" type="button" aria-label="Полноэкранный режим"><i class="full-icon"></i> <span>На весь экран</span></button><button class="court-exit" id="back" type="button" aria-label="Вернуться к карте">К карте</button></div>
   </div>
-  <div class="rotate-notice" id="rotateNotice" hidden><span class="rotate-icon" aria-hidden="true">▯</span><div><strong>Поверни телефон</strong><small>В горизонтальном режиме виден весь зал суда.</small></div><button id="rotateDismiss" type="button">ОК</button></div>
+  <div class="rotate-notice" id="rotateNotice" hidden><span class="rotate-icon" aria-hidden="true">▯</span><div><strong>Поверни экран</strong><small>В горизонтальном режиме доводы будут справа от зала суда.</small></div><button id="rotateDismiss" type="button">ОК</button></div>
   <div class="court-layout">
     <section class="court-scene" aria-label="Зал суда">
       <div class="court-shade" aria-hidden="true"></div>
@@ -97,24 +121,30 @@
 </main>
 <main id="detective" class="detective-game" hidden aria-label="Доска расследования">
   <header class="detect-top">
-    <div><span class="detect-eyebrow">ИСПЫТАНИЕ 02</span><h2>Рассекреченное досье</h2></div>
+    <div><span class="detect-eyebrow">ИСПЫТАНИЕ 02</span><h2>Доска расследования</h2></div>
     <div class="detect-top-actions"><button type="button" class="detect-outline" id="detectBack">К карте</button></div>
   </header>
-  <div class="detect-instruction"><p>Адвокат, теперь докажи, что знаешь своих друзей. Открывай улики в любом порядке, выбирай версию и раскрывай секреты.</p><div class="detect-meter"><div><strong id="detectCount">0 / 5</strong><span>улик раскрыто</span></div><div class="detect-meter-track"><div id="detectMeter"></div></div></div></div>
+  <div class="detect-instruction">
+    <div class="folders" role="group" aria-label="Выбери досье">
+      <button id="folderBoy" aria-pressed="true" type="button">Досье друга <span>0/5</span></button>
+      <button id="folderGirl" aria-pressed="false" type="button">Досье девушки <span>0/5</span></button>
+    </div>
+    <div class="detect-meter"><div><strong id="detectCount">0 / 10</strong><span>улик раскрыто</span></div><div class="detect-meter-track"><div id="detectMeter"></div></div></div>
+  </div>
   <div class="detect-layout">
     <section class="detect-board" id="detectBoard" aria-label="Доска улик">
       <div class="detect-wire-layer" id="detectWires" aria-hidden="true"></div>
       <article class="detect-profile" id="detectProfile">
         <span class="detect-pin gold"></span><div class="detect-photo"><span class="detect-person" aria-hidden="true"></span></div>
-        <div><span class="detect-paper-label">ОБЪЕКТ РАССЛЕДОВАНИЯ</span><h3>Досье друга</h3><span class="detect-profile-note">5 неизвестных фактов</span></div>
+        <div><span class="detect-paper-label">ЛИЧНОЕ ДЕЛО</span><h3>Досье друга</h3><span class="detect-profile-note">0 из 5 улик</span></div>
       </article>
       <div id="detectCards" class="detect-cards"></div>
     </section>
     <aside class="detect-sidebar">
-      <section class="detect-score-card"><span class="detect-eyebrow">ОТЧЁТ ДЕТЕКТИВА</span><div class="detect-score" id="detectScore">0<span> / 5</span></div><p>верных версий</p><div class="detect-score-dots" id="detectScoreDots"></div></section>
-      <section class="detect-pending"><div class="detect-pending-photo"><span></span></div><div><span class="detect-paper-label">ДОСЬЕ НЕ ЗАПОЛНЕНО</span><h3>Досье девушки</h3><p>Материалы ещё не поступили.</p></div><span class="detect-locked">ЗАКРЫТО</span></section>
-      <div class="detect-result" id="detectResult" hidden><span class="detect-eyebrow">РАССЛЕДОВАНИЕ ЗАВЕРШЕНО</span><h3 id="detectRank"></h3><p id="detectSummary"></p><button class="detect-action" id="detectNext" type="button">Продолжить путь</button><button class="detect-outline detect-replay" id="detectReplay" type="button">Пройти снова</button></div>
-      <p class="detect-side-hint" id="detectSideHint">Нажми на любую бумажную улику, чтобы изучить дело.</p>
+      <section class="detect-score-card"><span class="detect-eyebrow">ОТЧЁТ ДЕТЕКТИВА</span><div class="detect-score" id="detectScore">0<span> / 10</span></div><p>верных версий</p><div class="detect-score-dots" id="detectScoreDots"></div></section>
+      <button class="detect-action" type="button" id="switchFile">Досье девушки</button>
+      <div class="detect-result" id="detectResult" hidden><span class="detect-eyebrow">РАССЛЕДОВАНИЕ ЗАВЕРШЕНО</span><h3 id="detectRank"></h3><p id="detectSummary"></p><button class="detect-action" id="detectNext" type="button">К карте</button><button class="detect-outline detect-replay" id="detectReplay" type="button">Пройти снова</button></div>
+      <p class="detect-side-hint" id="detectSideHint">Открой по пять улик в каждом досье и выбери свою версию.</p>
     </aside>
   </div>
 </main>
@@ -129,11 +159,11 @@
   </div>
 </dialog>
 <main id="escapeIntro" class="escape-intro" hidden aria-label="Видеопослание перед третьим испытанием">
-  <div class="escape-intro-copy"><span class="escape-kicker">ИСПЫТАНИЕ 03</span><h2>Новое<br>послание</h2><p>Ты раскрыл досье. Но это ещё не конец. Посмотри видео, прежде чем войти в следующую комнату.</p><button class="escape-button" id="escapeEnter" type="button" disabled>Войти в комнату</button><p class="escape-video-status" id="escapeVideoStatus" role="status">Просмотри ролик до конца</p><button class="escape-flat" id="escapeIntroBack" type="button">К карте</button></div>
+  <div class="escape-intro-copy"><span class="escape-kicker">ИСПЫТАНИЕ 03</span><h2>Новое <br>послание</h2><p>Ты раскрыл оба досье. Но это ещё не конец. Посмотри видео, прежде чем войти в следующую комнату.</p><button class="escape-button" id="escapeEnter" type="button" disabled>Войти в комнату</button><p class="escape-video-status" id="escapeVideoStatus" role="status">Просмотри ролик до конца</p><button class="escape-flat" id="escapeIntroBack" type="button">К карте</button></div>
   <div class="escape-video-wrap"><video id="escapeVideo" preload="metadata" playsinline controls src="escape/intro.mp4" poster="escape/poster.jpg" aria-label="Вступительный видеоролик к третьему испытанию"></video><button class="escape-flat" id="escapeSound" type="button">Включить звук</button></div>
 </main>
 <main id="escapeGame" class="escape-game" hidden aria-label="Комната ужаса">
-  <div class="escape-header"><div><span class="escape-kicker">ИСПЫТАНИЕ 03</span><h2>Комната страха</h2></div><div class="escape-lock-state"><span id="escapeProgress">0 / 4 улик</span><div class="escape-lock-lights" id="escapeLights" aria-label="Четыре замка"></div></div><button class="escape-flat escape-exit" id="escapeBack" type="button">Выйти</button></div>
+  <div class="escape-header"><div><span class="escape-kicker">ИСПЫТАНИЕ 03</span><h2>Комната страха</h2></div><div class="escape-lock-state"><span id="escapeProgress">0 / 4 улик</span><div class="escape-lock-lights" id="escapeLights" aria-label="Четыре замка"></div></div><button class="escape-flat escape-exit" id="escapeBack" type="button">К карте</button></div>
   <div id="escapeRoomView" class="escape-room-view">
     <div class="escape-viewport" id="escapeViewport" tabindex="0" aria-label="Осматривай комнату свайпами или клавишами влево и вправо">
       <div class="escape-panorama" id="escapePanorama">
@@ -146,7 +176,7 @@
         <button class="escape-hotspot" data-room="box" type="button" aria-label="Осмотреть шкатулку"><span>+</span><b>Шкатулка</b></button>
       </div>
     </div>
-    <div class="escape-room-controls"><button type="button" class="escape-flat" id="escapeLeft" aria-label="Осмотреть левую сторону">◀</button><p id="escapeRoomStatus" role="status">Осмотри предметы. Четыре ребуса откроют замки двери.</p><button type="button" class="escape-flat" id="escapeRight" aria-label="Осмотреть правую сторону">▶</button></div>
+    <div class="escape-room-controls"><button type="button" class="escape-flat" id="escapeLeft" aria-label="Осмотреть левую сторону"><i class="arrow-l"></i></button><p id="escapeRoomStatus" role="status">Осмотри предметы. Четыре ребуса откроют замки двери.</p><button type="button" class="escape-flat" id="escapeRight" aria-label="Осмотреть правую сторону"><i class="arrow-r"></i></button></div>
   </div>
   <div id="escapeInspectView" class="escape-inspect-view" hidden>
     <div class="escape-closeup" id="escapeCloseup"><img id="escapeCloseupImage" alt="" draggable="false"><div id="escapeRebus" class="escape-rebus"></div></div>
@@ -161,7 +191,7 @@
   </div>
   <div class="escape-open-view" id="escapeOpenView" hidden>
     <img src="escape/door_open.png" alt="Открытая дверь со светом в проходе">
-    <div class="escape-open-copy"><span class="escape-kicker">ВЫХОД ОТКРЫТ</span><h3>Ты выбрался!</h3><p id="escapeFinishText">Все ребусы разгаданы. Путь к следующему испытанию свободен.</p><button class="escape-button" id="escapeContinue" type="button">Войти в дверь</button><button class="escape-flat" id="escapeReplay" type="button">Пройти комнату снова</button></div>
+    <div class="escape-open-copy"><button class="escape-button" id="escapeContinue" type="button">К карте</button><button class="escape-flat" id="escapeReplay" type="button">Пройти комнату снова</button></div>
   </div>
   <footer class="escape-footer"><span>POINT & CLICK · 2D ХОРРОР</span><span id="escapeAttempts">Ошибки: 0</span></footer>
 </main>
@@ -169,7 +199,7 @@
   <header class="football-top">
     <div class="football-brand"><span class="football-live"><i></i> В ЭФИРЕ</span><div><span class="football-kicker">ИСПЫТАНИЕ 04</span><h2>Угадай футболиста</h2></div></div>
     <div class="football-progress"><span id="footballRound">Раунд 1 / 3</span><div id="footballDots" class="football-dots"></div></div>
-    <button class="football-flat" id="footballBack" type="button">Выйти</button>
+    <button class="football-flat" id="footballBack" type="button">К карте</button>
   </header>
   <div class="football-layout" id="footballPlaying">
     <section class="football-screen" aria-label="Экран футбольного шоу">
@@ -190,25 +220,26 @@
         <span class="football-kicker" id="footballQuestionLabel">ТВОЙ ВАРИАНТ</span>
         <h3 id="footballPrompt">Кто скрывается на фотографии?</h3>
         <div class="football-options" id="footballChoices"></div>
-        <div class="football-reveal" id="footballReveal" hidden aria-live="polite"><span>А ВОТ И ОТВЕТ...</span><h4 id="footballRevealName"></h4><p id="footballRevealText"></p><span id="footballYourAnswer" class="football-your-answer"></span></div>
+        <div class="football-reveal" id="footballReveal" hidden aria-live="polite"><span>НА ФОТО</span><h4 id="footballRevealName"></h4><p id="footballRevealText"></p><span id="footballYourAnswer" class="football-your-answer"></span></div>
         <button class="football-primary" id="footballNext" type="button" hidden>Следующий раунд</button>
       </div>
     </section>
   </div>
   <section class="football-finish" id="footballFinish" hidden>
     <div class="football-finish-hero" aria-hidden="true"></div>
-    <div class="football-finish-content"><span class="football-kicker">ФИНАЛ ШОУ</span><h3>Ты точно смотришь футбол?</h3><div class="football-final-score"><strong>0</strong><span> / 3</span></div><p>Причёски ты угадал на 3 из 3: все варианты ответа описывали Криштиану Роналду. Но на фото были Месси, Мбаппе и Ямаль — ни одного из них среди ответов не было!</p><p class="football-finish-note">Испытание пройдено. Профессиональный эксперт по подставам!</p><div class="football-finish-actions"><button class="football-primary" id="footballReplay" type="button">Ещё раз</button><button class="football-flat" id="footballFinishBack" type="button">Продолжить путь</button></div></div>
+    <div class="football-finish-content"><span class="football-kicker">ФИНАЛ ШОУ</span><h3>Ты точно смотришь футбол?</h3><div class="football-final-score"><strong>0</strong><span> / 3</span></div><p>Причёски ты угадал на 3 из 3: все варианты ответа описывали Криштиану Роналду. Но на фото были Месси, Мбаппе и Ямаль — ни одного из них среди ответов не было!</p><p class="football-finish-note">Испытание пройдено. Профессиональный эксперт по подставам!</p><div class="football-finish-actions"><button class="football-primary" id="footballReplay" type="button">Ещё раз</button><button class="football-flat" id="footballFinishBack" type="button">К карте</button></div></div>
   </section>
   <footer class="football-footer"><span>НОВОГОДНЯЯ ОПЕРАЦИЯ · ФУТБОЛЬНОЕ ШОУ</span><span id="footballScore">Лица: 0 / 0 · Причёски: 0 / 3</span></footer>
 </main>
-<footer><span>ОПЕРАЦИЯ «НОВЫЙ ГОД»</span><span>С наступающим 2027-м! ✳</span></footer>
+<footer><span>ОПЕРАЦИЯ «НОВЫЙ ГОД»</span><span>С наступающим 2027-м! </span></footer>
 </div>
-<template id="actions"><button class="primary" type="button" data-start disabled>Начать квест <span class="star" aria-hidden="true">✳</span></button><p class="hint" data-hint>Доступно после просмотра видео</p></template>
-<script src="football.js"></script>
-<script src="escape.js"></script>
-<script src="detective.js"></script>
-<script src="court.js"></script>
-<script src="app.js"></script>
-<script src="story.js"></script>
+<template id="actions"><button class="primary" type="button" data-start disabled>Войти в суд <span class="star" aria-hidden="true"></span></button><p class="hint" data-hint>Доступно после просмотра видео</p></template>
+<script src="winter.js"></script>
+<script src="football.js?v=silent2"></script>
+<script src="escape.js?v=dec31"></script>
+<script src="detective.js?v=dec31"></script>
+<script src="court.js?v=dec31"></script>
+<script src="app.js?v=winter3"></script>
+<script src="story.js?v=winter3"></script>
 </body>
 </html>

@@ -1,0 +1,179 @@
+/* Shared game shell. Artwork and in-world clues retain their original colours. */
+:root{--ink:#0b1224;--panel:#17233e;--gold:#ffda8b;--stroke:#52658a;--paper:#f5f2e7;--muted:#c0cde5;--accent:var(--gold);--line:var(--stroke);--screen-h:100svh}
+html body[class],html body{background:var(--ink);color:var(--paper)}
+body .atmosphere,body[class] .atmosphere{background:radial-gradient(ellipse at 50% 0,#223761,transparent 70%),#080f20}
+body[class] .app,body .app{min-height:var(--screen-h);padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(10px,env(safe-area-inset-bottom));padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+body .app main{min-width:0}
+body :is(.story-top,.court-top,.football-top,.detect-top,.escape-header,.app>header){border-bottom:1px solid var(--stroke);padding-bottom:10px}
+body :is(.court-kicker,.football-kicker,.detect-eyebrow,.escape-kicker,.story-speaker,.eyebrow,.story-chapter){font:700 12px/1.35 ui-monospace,monospace;color:var(--gold);letter-spacing:.09em}
+body :is(.court-title,.detect-top,.escape-header,.football-top,.story-map-head) h2{color:#fff3d4;font:800 clamp(22px,3vw,34px)/1.12 Arial,sans-serif;letter-spacing:-.03em;text-transform:none;text-shadow:none}
+body :is(.story-dialogue,.court-controls,.detect-score-card,.detect-result,.detect-pending,.escape-question-panel,.football-question,.football-host,.football-screen,.football-finish,.video-frame,.story-loading){background:linear-gradient(125deg,#1b2b4c,#101a30);border:1px solid var(--stroke);border-radius:6px;color:var(--paper);box-shadow:0 6px 20px #0003}
+body :is(.story-dialogue,.court-dialogue,.escape-question-panel,.football-question,.detect-result){border-left:4px solid var(--gold)}
+body :is(.story-frame,.court-scene,.escape-viewport,.escape-closeup,.escape-video-wrap video,.football-screen,.detect-board){border-color:#7989ad;border-radius:6px}
+body .football-show{--lima:var(--gold);--border:var(--stroke)}
+body button{touch-action:manipulation;cursor:pointer}
+body button:disabled{cursor:default}
+body :is(.story-action,.court-option.main,.detect-action,.escape-button,.football-primary,.primary):enabled{background:linear-gradient(#ffe5a7,#e9bf70);border:1px solid #ffe6aa;border-radius:4px;box-shadow:inset 0 -3px #ab773c;color:#161c30;text-transform:none;letter-spacing:0;font:800 16px/1.2 Arial,sans-serif;min-height:46px}
+body :is(.story-quiet,.court-exit,.detect-outline,.escape-flat,.football-flat,.secondary,.sound-button){background:#111d34;color:#e3eaff;border:1px solid #65789d;border-radius:4px;font:700 14px/1.2 Arial,sans-serif;min-height:42px;text-transform:none;letter-spacing:0}
+body :is(.court-option:not(.main),.football-option):enabled{background:#263c60;border-color:#6179a2;color:#fff4df}
+body button:focus-visible{outline:3px solid #ffe6a9;outline-offset:2px}
+@media(hover:hover){body button:enabled:hover{filter:brightness(1.13)}}
+body :is(.court-footer,.football-footer,.escape-footer,.app>footer){font:12px/1.4 ui-monospace,monospace;color:#acbddc;border-color:var(--stroke)}
+body .story-portrait{height:auto;align-self:center;object-fit:contain}
+body .story-map-card b{font-size:15px}
+body .story-map-card small{font-size:13px}
+body .story-map-list>*{min-width:0;overflow-wrap:anywhere}
+body .detect-dialog{max-height:calc(var(--screen-h) - 24px);overflow:auto}
+body .escape-question-panel input{font-size:16px}
+body .story-game{max-width:min(100%,1150px)}
+body .story-pin{min-height:44px}
+body .story-frame{min-width:0}
+@media(orientation:portrait){
+  body .story-game{max-width:970px;gap:16px}
+  body .story-dialogue{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px}
+  body .story-copy{grid-column:2}
+  body .story-portrait[hidden]+.story-copy,body .story-dialogue .story-action{grid-column:1/-1}
+  body .story-map-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body :is(.court-layout,.detect-layout,.football-layout,.escape-inspect-view,.welcome,.escape-intro){grid-template-columns:minmax(0,1fr)}
+  body .court-scene{height:clamp(280px,41svh,580px);min-height:0}
+  body .football-photo-stage{height:clamp(240px,38svh,510px)}
+  body .detect-sidebar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  body .escape-viewport{--scene-height:clamp(290px,55svh,700px)}
+  body .story-portrait{width:clamp(62px,15vw,120px)}
+  body .story-action{width:100%}
+}
+@media(orientation:portrait) and (min-width:681px){
+  body .story-copy p{font-size:20px}
+  body .story-map-card{min-height:84px;padding:15px}
+  body .video-section,body .escape-video-wrap{width:100%;max-width:470px;justify-self:center}
+  body .welcome,body .escape-intro{gap:20px;text-align:center;justify-items:center}
+  body .brief h1,body .escape-intro h2{font-size:50px;margin:12px 0}
+  body .brief h1 br,body .escape-intro h2 br{display:none}
+  
+  body .brief>p{margin:0 auto 15px}
+  body .desktop-action{display:none}
+  body .mobile-action{display:block;margin-top:12px}
+  body .primary{margin:auto}
+  body .video-frame video,body .escape-video-wrap video{max-height:49svh}
+  body .football-host{min-height:110px}
+}
+@media(orientation:landscape){
+  body .story-game{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(275px,1fr);align-items:center;gap:16px;width:100%;max-width:1500px}
+  body .story-top{grid-column:1/-1}
+  body .story-frame{grid-column:1;grid-row:2;align-self:center}
+  body :is(.story-dialogue,.story-map-panel,.story-loading){grid-column:2;grid-row:2;min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:14px}
+  body .story-map-list{grid-template-columns:1fr}
+  body .story-map-head{display:contents}
+  body .story-map-head .story-quiet{order:3;max-width:none}
+  body .story-portrait{width:clamp(76px,9vw,130px);align-self:flex-start}
+  body .story-copy h1{font-size:clamp(27px,2.5vw,39px)}
+  body .story-dialogue .story-action{width:100%}
+  body .story-frame .story-sprite{max-width:30%}
+  body .story-map-panel{gap:10px}
+  body .story-map-card{min-height:58px}
+  body .story-map-head h2{font-size:23px}
+  body .story-loading>div{flex:auto}
+  body .story-frame .story-pin small{font-size:12px}
+  body .story-game[data-screen=travel]{grid-template-columns:1fr;max-width:min(100%,calc((var(--screen-h) - 145px)*1.7778))}
+  body .story-game[data-screen=travel] .story-loading{grid-column:1;grid-row:3;flex-direction:row;align-items:center}
+  body .court-layout,body .football-layout,body .escape-inspect-view{grid-template-columns:minmax(0,1.35fr) minmax(270px,1fr)}
+  body .detect-layout{grid-template-columns:minmax(0,1fr) minmax(175px,22%)}
+  body .detect-sidebar{display:flex;flex-direction:column}
+  body .welcome,body .escape-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,37%);gap:24px;align-items:center}
+  body .desktop-action{display:block}
+  body .mobile-action{display:none}
+  body .escape-intro-copy{display:block}
+  body .escape-intro-copy>*{margin-bottom:10px}
+  body .escape-viewport{--scene-height:clamp(190px,calc(var(--screen-h) - 178px),770px)}
+}
+@media(orientation:landscape) and (max-height:570px){
+  body[class] .app,body .app{height:auto;min-height:var(--screen-h);overflow:visible;padding:5px max(8px,env(safe-area-inset-right)) max(5px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));justify-content:center}
+  body .story-game{grid-template-columns:minmax(0,1fr) clamp(215px,32vw,315px);gap:7px 12px;margin:auto}
+  body .story-top{min-height:30px;padding:0 0 4px}
+  body .story-frame{max-width:calc((var(--screen-h) - 62px)*1.7778);justify-self:center}
+  body :is(.story-dialogue,.story-map-panel,.story-loading){max-height:calc(var(--screen-h) - 62px);overflow-y:auto;gap:8px;min-height:0;padding:9px}
+  body .story-dialogue>* ,body .story-map-panel>*{flex-shrink:0}
+  body .story-map-panel{padding:1px 4px}
+  body .story-map-panel .story-map-list{gap:5px}
+  body .story-map-card{min-height:44px;padding:6px;gap:7px}
+  body .story-map-card small,body .story-map-head p{display:none}
+  body .story-map-card b{font-size:14px}
+  body .story-map-head h2{font-size:18px}
+  body .story-portrait{width:53px}
+  body .story-copy h1{font-size:23px}
+  body .story-copy p{font-size:15px}
+  body .story-speaker{font-size:11px}
+  body .story-game[data-screen=travel]{max-width:min(100%,calc((var(--screen-h) - 112px)*1.7778))}
+  body .story-game[data-screen=travel] .story-loading{padding:3px 6px}
+  body .story-frame .story-pin small{font-size:10px}
+  body .story-pin>span{width:31px}
+  body :is(.court-top,.football-top,.detect-top,.escape-header){padding-bottom:5px;gap:6px;flex-wrap:wrap}
+  body :is(.court-title,.detect-top,.escape-header,.football-top) h2{font-size:19px}
+  body :is(.court-layout,.football-layout,.escape-inspect-view){grid-template-columns:minmax(0,1.15fr) minmax(245px,1fr);align-items:start;gap:8px}
+  body .court-game{height:auto;gap:5px}
+  body .court-layout{flex:none}
+  body .court-scene,body .court-panel{height:max(240px,calc(var(--screen-h) - 80px));min-height:0}
+  body .court-panel,body .football-side,body .escape-question-panel{overflow-y:auto;justify-content:flex-start;scrollbar-width:thin}
+  body .football-side,body .escape-question-panel{max-height:max(230px,calc(var(--screen-h) - 87px))}
+  body .football-side>*,body .escape-question-panel>*{flex-shrink:0}
+  body .football-photo-stage{height:max(164px,calc(var(--screen-h) - 152px))}
+  body .escape-viewport{--scene-height:max(170px,calc(var(--screen-h) - 145px))}
+  body .welcome,body .escape-intro{padding:4px 0;gap:12px}
+  body .brief h1,body .escape-intro h2{font-size:clamp(26px,5vw,43px);margin:7px 0}
+  body .brief>p,body .escape-intro-copy>p{font-size:14px;line-height:1.28;margin-bottom:8px}
+  body .video-frame video,body .escape-video-wrap video{max-height:calc(var(--screen-h) - 105px)}
+  body .app>footer,body .app>header{display:none}
+  body .video-bottom{margin-top:5px}
+  body .video-heading{padding-bottom:5px}
+  body .detect-layout{grid-template-columns:minmax(0,1fr) 155px}
+  body .detect-board{gap:9px;padding:10px}
+  body .detect-card h3{overflow-wrap:anywhere}
+  body .detect-card-top{flex-wrap:wrap}
+  body :is(.story-quiet,.court-exit,.detect-outline,.escape-flat,.football-flat,.secondary,.sound-button){min-height:38px;font-size:13px;padding:6px 9px}
+  body .story-action:enabled{min-height:42px;font-size:14px;padding:8px}
+  body .football-live,body .court-kicker{display:none}
+}
+@media(orientation:landscape) and (min-height:571px) and (max-width:1400px){
+  body .story-game{grid-template-columns:minmax(0,1.95fr) minmax(285px,1fr)}
+  body .story-map-panel{max-height:calc(var(--screen-h) - 115px);overflow:auto}
+  body .story-map-panel>*{flex-shrink:0}
+  body .court-scene{min-height:0;height:calc(var(--screen-h) - 140px)}
+  body .court-panel,body .football-side{max-height:calc(var(--screen-h) - 140px);overflow:auto}
+  body .court-panel>*,body .football-side>*{flex-shrink:0}
+  body .football-photo-stage{height:calc(var(--screen-h) - 235px)}
+  body .detect-board{padding:18px;gap:15px}
+  body .detect-card h3{overflow-wrap:anywhere}
+}
+@media(max-width:550px){
+  body[class] .app,body .app{padding-inline:10px}
+  body .story-map-card{padding:9px 6px}
+  body .story-map-card b{font-size:14px}
+  body .story-map-card small{font-size:12px}
+  body :is(.court-top,.detect-top,.football-top,.escape-header){flex-wrap:wrap;gap:7px}
+  body :is(.court-title,.detect-top,.escape-header,.football-top) h2{font-size:20px}
+  body .story-top{gap:4px}
+  body .story-chapter{font-size:10px;letter-spacing:0}
+  body .story-top .story-brand{max-width:40%}
+  body .story-top .story-progress{flex-shrink:0}
+  body .story-copy h1{font-size:27px}
+  body .story-game{gap:10px}
+  body .story-dialogue{padding:11px;gap:10px}
+  body .story-map-list{gap:7px}
+  body .story-pin small{font-size:10px}
+  body .brief h1{font-size:42px}
+  body .brief h1 br{display:block}
+}
+body .escape-intro h2,body .brief h1{font-family:Arial,sans-serif;letter-spacing:-.05em;color:#fff3d4;text-shadow:none}
+body .escape-intro-copy>p,body .brief>p{color:#c0cde5}
+body .escape-intro-copy h2 br{display:block}
+body .story-map-panel{scrollbar-width:thin}
+body .court-panel,body .football-side,body .escape-question-panel{scrollbar-color:#879cc4 #101a30}
+@media(orientation:landscape) and (max-width:740px){
+  body .court-title h2,body .football-top h2{font-size:17px}
+  body .court-top-actions .court-exit span{display:none}
+  body .court-progress{min-width:80px}
+  body .football-question h3{font-size:17px}
+  body .story-dialogue{padding:7px}
+  body .story-copy p{font-size:14px}
+  body .story-map-head h2{font-size:17px}
+}
